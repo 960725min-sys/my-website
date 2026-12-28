@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f31">
+  <title>鐵馬漫遊 廟東食光</title>
+  <style>
+    :root {
+      --green: #173f31;
+      --green-2: #285641;
+      --cream: #faf7f0;
+      --orange: #e78308;
+      --gold: #f5bd28;
+      --ink: #2c302c;
+      --muted: #66736b;
+      --line: rgba(255,255,255,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f1eee7;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 14px clamp(18px, 5vw, 58px);
+      background: rgba(250,247,240,.97);
+      border-bottom: 1px solid rgba(23,63,49,.1);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 210px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 13px; color: var(--gold); background: var(--green);
+      font-size: 22px;
+    }
+    .brand-name { font-weight: 900; letter-spacing: .04em; color: var(--green); line-height: 1.25; }
+    .brand-sub { display: block; margin-top: 3px; color: #bd741b; font-size: 12px; font-weight: 700; }
+    nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(10px, 2.2vw, 30px); flex-wrap: wrap; }
+    nav a { text-decoration: none; font-size: 14px; font-weight: 800; color: #454841; white-space: nowrap; }
+    nav a:hover { color: var(--orange); }
+    nav .nav-cta { color: white; background: var(--green); padding: 11px 18px; border-radius: 999px; }
+    main { padding: 0 clamp(12px, 2vw, 22px) 28px; }
+    .hero {
+      min-height: 570px; position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: clamp(34px, 8vw, 86px) clamp(24px, 5vw, 62px);
+      color: white; border-radius: 0 0 22px 22px;
+      background:
+        radial-gradient(circle at 91% 31%, transparent 0 125px, rgba(245,189,40,.22) 126px 127px, transparent 128px),
+        linear-gradient(118deg, #10372b 0%, #1d4b39 55%, #405b35 100%);
+    }
+    .hero:after {
+      content: ""; position: absolute; left: 4%; right: 4%; bottom: 34px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-content { max-width: 850px; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block; padding: 9px 16px; margin-bottom: 28px;
+      border: 1px solid rgba(255,255,255,.24); border-radius: 999px;
+      color: var(--gold); background: rgba(255,255,255,.1);
+      font-size: 14px; font-weight: 800;
+    }
+    h1 { margin: 0 0 22px; font-size: clamp(42px, 7vw, 76px); line-height: 1.12; letter-spacing: .02em; }
+    h1 span { color: var(--gold); }
+    .hero-copy { max-width: 820px; margin: 0; color: rgba(255,255,255,.84); font-size: clamp(17px, 2vw, 23px); line-height: 1.8; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 14px 22px; border-radius: 14px;
+      text-decoration: none; font-weight: 900; border: 1px solid transparent;
+      transition: transform .2s, filter .2s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .button-primary { background: var(--orange); color: white; }
+    .button-secondary { background: rgba(255,255,255,.12); color: white; border-color: rgba(255,255,255,.3); }
+    .section {
+      max-width: 1160px; margin: 0 auto; padding: 76px 22px 20px;
+      scroll-margin-top: 84px;
+    }
+    .section-kicker { color: #b76c12; font-size: 12px; font-weight: 900; letter-spacing: .16em; }
+    h2 { margin: 9px 0 22px; color: var(--green); font-size: clamp(27px, 4vw, 38px); }
+    .intro { max-width: 820px; color: var(--muted); line-height: 1.9; font-size: 16px; }
+    .place-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 26px; }
+    .place {
+      padding: 22px; background: white; border: 1px solid #e8e4db; border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(40,50,40,.045);
+    }
+    .place-number { color: var(--orange); font-weight: 900; font-size: 13px; }
+    .place h3 { color: var(--green); margin: 9px 0 16px; font-size: 21px; }
+    .map-link {
+      display: inline-flex; align-items: center; gap: 7px; color: #9a5708;
+      font-size: 14px; font-weight: 900; text-decoration: none;
+    }
+    .map-link:hover { text-decoration: underline; }
+    .simple-panel {
+      padding: 25px; border-radius: 18px; background: white;
+      border: 1px solid #e8e4db; color: var(--muted); line-height: 1.8;
+    }
+    .team-panel {
+      padding: 30px; border-radius: 18px; color: white;
+      background: linear-gradient(120deg, var(--green), var(--green-2));
+      line-height: 1.9;
+    }
+    footer { padding: 32px 20px; text-align: center; color: #778078; font-size: 13px; }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: 12px; padding: 12px 16px; }
+      .brand { min-width: 0; }
+      nav { justify-content: flex-start; gap: 10px 16px; }
+      nav a { font-size: 13px; }
+      nav .nav-cta { padding: 8px 13px; }
+      .hero { min-height: 520px; border-radius: 0 0 16px 16px; }
+      .place-grid { grid-template-columns: 1fr; }
+      .section { padding: 56px 10px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="回到首頁">
+      <span class="brand-mark" aria-hidden="true">🚲</span>
+      <span class="brand-name">鐵馬漫遊 廟東食光<span class="brand-sub">臺中豐原・週末微旅行</span></span>
+    </a>
+    <nav aria-label="網站導覽">
+      <a href="#features">專題特色</a>
+      <a href="#bike">鐵馬道詳解</a>
+      <a href="#timeline">遊程時間軸</a>
+      <a href="#food">廟東美食</a>
+      <a class="nav-cta" href="#team">企劃團隊</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">靜宜大學 觀光事業學系 觀二A 第七組 期末專題</div>
+        <h1>鐵馬漫遊 <span>廟東食光</span></h1>
+        <p class="hero-copy">慢活、健康、食光 — 串聯臺中后豐鐵馬道、后里馬場與豐原廟東夜市的週末微旅行</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://www.google.com/maps/search/?api=1&query=后豐鐵馬道" target="_blank" rel="noopener">▣ 查看鐵馬道路線與廁所</a>
+          <a class="button button-secondary" href="#food">▤ 探索廟東美食清單</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-kicker">ABOUT THE PROJECT</div>
+      <h2>專題特色</h2>
+      <p class="intro">慢活、健康、食光 — 串聯臺中后豐鐵馬道、后里馬場與豐原廟東夜市的週末微旅行</p>
+    </section>
+
+    <section class="section" id="bike">
+      <div class="section-kicker">BIKEWAY</div>
+      <h2>鐵馬道詳解</h2>
+      <div class="simple-panel">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=后豐鐵馬道" target="_blank" rel="noopener">↗ 在 Google 地圖查看后豐鐵馬道</a>
+      </div>
+    </section>
+
+    <section class="section" id="timeline">
+      <div class="section-kicker">TRIP TIMELINE</div>
+      <h2>遊程時間軸</h2>
+      <div class="place-grid">
+        <article class="place">
+          <div class="place-number">景點</div>
+          <h3>臺中后豐鐵馬道</h3>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=后豐鐵馬道" target="_blank" rel="noopener">↗ Google 地圖</a>
+        </article>
+        <article class="place">
+          <div class="place-number">景點</div>
+          <h3>后里馬場</h3>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=后里馬場" target="_blank" rel="noopener">↗ Google 地圖</a>
+        </article>
+        <article class="place">
+          <div class="place-number">美食地點</div>
+          <h3>豐原廟東夜市</h3>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=豐原廟東夜市" target="_blank" rel="noopener">↗ Google 地圖</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="food">
+      <div class="section-kicker">MIAODONG</div>
+      <h2>廟東美食</h2>
+      <div class="simple-panel">
+        <p>豐原廟東夜市</p>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=豐原廟東夜市" target="_blank" rel="noopener">↗ 在 Google 地圖查看豐原廟東夜市</a>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="section-kicker">PROJECT TEAM</div>
+      <h2>企劃團隊</h2>
+      <div class="team-panel">靜宜大學 觀光事業學系<br>觀二A 第七組 期末專題</div>
+    </section>
+  </main>
+  <footer>鐵馬漫遊 廟東食光</footer>
+</body>
+</html>
